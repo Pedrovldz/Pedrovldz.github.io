@@ -49,9 +49,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .badge { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 1px 10px; font: 500 0.8rem/1.6 var(--mono); }
 .intro ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
 
-section { display: grid; gap: 28px; }
+section { display: grid; gap: 16px; }
 section + section { margin-top: 40px; }
-.project { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
+.project { display: grid; grid-template-columns: 200px 1fr; gap: 20px; border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
 .thumb { aspect-ratio: 460 / 215; border: 1px dashed var(--line); border-radius: 4px; display: grid; place-items: center; padding: 8px; text-align: center; overflow: hidden; }
 .thumb:has(img) { border: 0; padding: 0; }
 .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; }
