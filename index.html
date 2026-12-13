@@ -83,10 +83,12 @@ section { display: grid; gap: 28px; }
         <p class="meta">PC · Unity · Photon Quantum · Jul to Nov 2026</p>
         <p>Team-based online multiplayer vehicle combat.</p>
         <ul>
-          <li>Ported the tutorial to Photon Quantum: step system, target orbits, turrets and trigger volumes in the simulation, plus sign boards that show the player's real key or gamepad bindings</li>
+          <li>Implemented the Early Access tutorial inside the Photon Quantum simulation: step system, target orbits, turrets and trigger volumes, plus sign boards that show the player's real key or gamepad bindings</li>
           <li>Made matchmaking survive PlayFab rate limits, with polling that backs off on the server's retry-after</li>
           <li>Fixed match-load disconnects on slower PCs and a bake bug that dropped collision on mirrored level geometry</li>
           <li>Built an editor tool that mirrors Unity colliders onto their Quantum static equivalents</li>
+          <li>Fixed gamepad navigation across the garage, profile and settings menus: focus lost when renaming a slot, a dropdown the gamepad could not reach, and shoulder-button tab switching</li>
+          <li>Traced missing menu audio feedback through FMOD and a legacy AudioSource pipeline, and fixed a tire preview that got corrupted by dissolve routines and cached skins</li>
         </ul>
         <p><a href="https://store.steampowered.com/app/1424910/KEO/">View on Steam</a></p>
       </div>
@@ -99,9 +101,10 @@ section { display: grid; gap: 28px; }
         <p class="meta">Mobile port · Unity · Mar to May 2026</p>
         <p>Side-scrolling puzzle-platformer.</p>
         <ul>
-          <li>Fixed touchscreen-only input bugs that broke character traversal, across multiple control modes</li>
+          <li>Fixed touch-only input bugs for both playable characters, in the Standard and Immersive control modes: jump and drop while holding a rope, and engage and release overlapping on control stations</li>
+          <li>Fixed a hold-to-complete interaction that cancelled early, traced to a tap binding that could not represent a sustained hold</li>
+          <li>Fixed an FMOD audio dropout on Android by switching the output from AAudio to AudioTrack</li>
           <li>Fixed texture rendering issues that differed between devices</li>
-          <li>Resolved platform-specific audio issues on Android</li>
         </ul>
       </div>
     </article>
@@ -110,9 +113,10 @@ section { display: grid; gap: 28px; }
       <div class="thumb"><span class="meta">NDA</span></div>
       <div>
         <h3>Undisclosed project</h3>
-        <p class="meta">VR · Nov 2026 to present</p>
+        <p class="meta">VR · Unity · Nov 2026 to present</p>
         <ul>
-          <li>Rebuilt a legacy system from scratch, on my own: worked out what the old code was meant to do, then replaced it with a version that is easier to maintain and extend</li>
+          <li>Rebuilt a legacy system from scratch, on my own: a single system that used to run the entire game by itself</li>
+          <li>Worked out what the old code was meant to do, then split it into parts with separate responsibilities that are easier to maintain and extend</li>
         </ul>
       </div>
     </article>
@@ -121,12 +125,14 @@ section { display: grid; gap: 28px; }
       <div class="thumb"><span class="meta">NDA</span></div>
       <div>
         <h3>Undisclosed project</h3>
-        <p class="meta">PC and console port · May to Jul 2026</p>
+        <p class="meta">PC and console port · Unity · May to Jul 2026</p>
         <ul>
-          <li>Built the gamepad-first tutorial for the console port</li>
+          <li>Built the gamepad-first tutorial for the console port: guided steps with instruction text per input device, and a mode that locks everything except the highlighted control</li>
           <li>Wrote a device-aware input restriction layer so players cannot soft-lock themselves in guided flows</li>
           <li>Added controller navigation to infinite-scrolling tracks, carousels and tabbed panels</li>
-          <li>Cleaned up the tutorial and UI framework inherited from mobile: input locks, lifecycle crashes, timing races and subscription leaks</li>
+          <li>Fixed DualSense haptics on PC builds, and extended gamepad family detection so button glyphs match the connected controller</li>
+          <li>Cleaned up the tutorial and UI framework inherited from mobile: a highlight mask that now follows its target every frame, crashes on panel teardown, a timing race on auto-selection and leaked static event subscriptions</li>
+          <li>Fixed a progression bug that displayed negative XP: ported the fix across branches by hand and retuned the onboarding XP targets to the level curve</li>
         </ul>
       </div>
     </article>
@@ -135,9 +141,10 @@ section { display: grid; gap: 28px; }
       <div class="thumb"><span class="meta">NDA</span></div>
       <div>
         <h3>Undisclosed project</h3>
-        <p class="meta">Performance</p>
+        <p class="meta">Unity · Performance</p>
         <ul>
-          <li>Shader and texture optimization</li>
+          <li>Cut shader memory usage by 70%, after tracing the problem to the asset bundle setup</li>
+          <li>Optimized textures to reduce the game's memory and storage footprint</li>
           <li>Set up occlusion culling</li>
           <li>General performance work across the game</li>
         </ul>
@@ -157,7 +164,8 @@ section { display: grid; gap: 28px; }
         <ul>
           <li>Gameplay programming and creative direction</li>
           <li>Gameplay systems, player interaction and menus, structured with the State pattern</li>
-          <li>Built the dialogue and narrative tools the team relied on</li>
+          <li>Built the dialogue and narrative tools that the whole team used to make the game</li>
+          <li>Mentored other team members</li>
         </ul>
         <p><a href="https://store.steampowered.com/app/2657900/For_Sale/">View on Steam</a></p>
       </div>
@@ -170,8 +178,12 @@ section { display: grid; gap: 28px; }
         <p class="meta">Personal project · Unity 6 · In progress</p>
         <p>Showcased at DevGAMM 2026.</p>
         <ul>
-          <li>Programmed the whole game on my own</li>
-          <li>Designed the architecture and every gameplay system</li>
+          <li>Programmed the whole game on my own, from the architecture to every gameplay system</li>
+          <li>Cooking and burger building systems</li>
+          <li>Built the tag system the game is scored on: every ingredient carries tags such as fresh or spicy, the burger inherits the tags of whatever goes into it, and the result is checked against what the customer ordered</li>
+          <li>Tags start locked and unlock as the player uses them</li>
+          <li>Burger names are generated from the tags of their ingredients: one stacked with cheese came out as "The Cheesy Monument"</li>
+          <li>Customer system</li>
         </ul>
         <p><a href="https://store.steampowered.com/app/5120820/Grumble_Burger/">View on Steam</a></p>
       </div>
@@ -183,6 +195,7 @@ section { display: grid; gap: 28px; }
         <p class="meta">Collarpill · Unity · Discontinued</p>
         <p>Story-driven horror and action game. Selected for a booth at DevGAMM Lisbon 2025.</p>
         <ul>
+          <li>Built a locational damage system: damage depends on the body part you hit, and each part has its own consequence, such as leg hits reducing mobility</li>
           <li>Combat mechanics, enemy AI behaviors and interactive environments</li>
           <li>Dialogue system, main menu and pause menu</li>
           <li>Ran live playtests at the booth</li>
@@ -196,9 +209,9 @@ section { display: grid; gap: 28px; }
         <p class="meta">Unity · Unfinished</p>
         <p>Reached 2,000 Steam wishlists before the team dissolved.</p>
         <ul>
+          <li>Built the roguelike item system: items stack stat bonuses on the player and add unique effects to the run</li>
           <li>Dice game system</li>
-          <li>Vending machines, with buying and selling of items</li>
-          <li>Inventory</li>
+          <li>Vending machines, with buying and selling of items, and the inventory</li>
         </ul>
       </div>
     </article>
