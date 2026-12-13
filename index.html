@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Valdez portfolio</title>
+<meta name="description" content="Pedro Valdez, game programmer. Unity and C#. Games I built and worked on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f4f2;
+  --ink: #17191c;
+  --muted: #646a72;
+  --line: #d8dad5;
+  --accent: #2743e6;
+  --flag: #ffd84a;
+  --flag-ink: #2a2300;
+  --body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121417; --ink: #e9ebe6; --muted: #979ea8; --line: #2c3138; --accent: #8fa2ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121417; --ink: #e9ebe6; --muted: #979ea8; --line: #2c3138; --accent: #8fa2ff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; display: grid; gap: 48px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; }
+h2 { font: 500 0.8rem/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.muted { color: var(--muted); }
+.meta { font: 400 0.8rem/1.4 var(--mono); color: var(--muted); }
+.todo { background: var(--flag); color: var(--flag-ink); font: 500 0.75rem/1.3 var(--mono); padding: 1px 6px; border-radius: 3px; }
+
+.intro { display: grid; gap: 8px; }
+.badge { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 1px 10px; font: 500 0.8rem/1.6 var(--mono); }
+.intro ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
+
+section { display: grid; gap: 28px; }
+.project { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
+.thumb { aspect-ratio: 460 / 215; border: 1px dashed var(--line); border-radius: 4px; display: grid; place-items: center; padding: 8px; text-align: center; overflow: hidden; }
+.thumb:has(img) { border: 0; padding: 0; }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; }
+.project > div:last-child { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.project ul { padding-left: 1.1em; }
+.project.no-thumb > div { grid-column: 2; }
+@media (max-width: 560px) { .project { grid-template-columns: 1fr; } .project.no-thumb > div { grid-column: auto; } }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="intro">
+    <h1>Pedro Valdez</h1>
+    <p><span class="badge">4 years of experience</span></p>
+    <p>Game programmer. Unity, C#. Based in Porto, Portugal.</p>
+    <p class="muted">I build gameplay systems and refactor existing ones. Programmer at Redcatpig, and co-founder of Collarpill, where I shipped For Sale on Steam.</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/pedrovaldezzz/">LinkedIn</a></li>
+      <li><a href="mailto:pedrovaldez.work@gmail.com">pedrovaldez.work@gmail.com</a></li>
+    </ul>
+  </header>
+
+  <section id="redcatpig">
+    <h2>Redcatpig · Mar 2026 to present</h2>
+
+    <article class="project">
+      <div class="thumb"><img src="images/keo.png" alt="KEO key art"></div>
+      <div>
+        <h3>KEO</h3>
+        <p class="meta">PC · Unity · Photon Quantum · Jul to Nov 2026</p>
+        <p>Team-based online multiplayer vehicle combat.</p>
+        <ul>
+          <li>Ported the tutorial to Photon Quantum: step system, target orbits, turrets and trigger volumes in the simulation, plus sign boards that show the player's real key or gamepad bindings</li>
+          <li>Made matchmaking survive PlayFab rate limits, with polling that backs off on the server's retry-after</li>
+          <li>Fixed match-load disconnects on slower PCs and a bake bug that dropped collision on mirrored level geometry</li>
+          <li>Built an editor tool that mirrors Unity colliders onto their Quantum static equivalents</li>
+        </ul>
+        <p><a href="https://store.steampowered.com/app/1424910/KEO/">View on Steam</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="thumb"><img src="images/planet-of-lana.png" alt="Planet of Lana key art"></div>
+      <div>
+        <h3>Planet of Lana</h3>
+        <p class="meta">Mobile port · Unity · Mar to May 2026</p>
+        <p>Side-scrolling puzzle-platformer.</p>
+        <ul>
+          <li>Fixed touchscreen-only input bugs that broke character traversal, across multiple control modes</li>
+          <li>Fixed texture rendering issues that differed between devices</li>
+          <li>Resolved platform-specific audio issues on Android</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="thumb"><span class="meta">NDA</span></div>
+      <div>
+        <h3>Undisclosed project</h3>
+        <p class="meta">VR · Nov 2026 to present</p>
+        <ul>
+          <li>Rebuilt a legacy system from scratch, on my own: worked out what the old code was meant to do, then replaced it with a version that is easier to maintain and extend</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="thumb"><span class="meta">NDA</span></div>
+      <div>
+        <h3>Undisclosed project</h3>
+        <p class="meta">PC and console port · May to Jul 2026</p>
+        <ul>
+          <li>Built the gamepad-first tutorial for the console port</li>
+          <li>Wrote a device-aware input restriction layer so players cannot soft-lock themselves in guided flows</li>
+          <li>Added controller navigation to infinite-scrolling tracks, carousels and tabbed panels</li>
+          <li>Cleaned up the tutorial and UI framework inherited from mobile: input locks, lifecycle crashes, timing races and subscription leaks</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="thumb"><span class="meta">NDA</span></div>
+      <div>
+        <h3>Undisclosed project</h3>
+        <p class="meta">Performance</p>
+        <ul>
+          <li>Shader and texture optimization</li>
+          <li>Set up occlusion culling</li>
+          <li>General performance work across the game</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="own-games">
+    <h2>Collarpill and personal · Feb 2023 to Mar 2026</h2>
+
+    <article class="project">
+      <div class="thumb"><img src="images/for-sale.png" alt="For Sale key art"></div>
+      <div>
+        <h3>For Sale</h3>
+        <p class="meta">Collarpill · Unity · Steam · Released Jan 2025</p>
+        <p>First-person psychological horror. 96% positive on Steam, 4,000+ units sold.</p>
+        <ul>
+          <li>Gameplay programming and creative direction</li>
+          <li>Gameplay systems, player interaction and menus, structured with the State pattern</li>
+          <li>Built the dialogue and narrative tools the team relied on</li>
+        </ul>
+        <p><a href="https://store.steampowered.com/app/2657900/For_Sale/">View on Steam</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="thumb"><img src="images/grumble-burger.png" alt="Grumble Burger key art"></div>
+      <div>
+        <h3>Grumble Burger</h3>
+        <p class="meta">Personal project · Unity 6 · In progress</p>
+        <p>Showcased at DevGAMM 2026.</p>
+        <ul>
+          <li>Programmed the whole game on my own</li>
+          <li>Designed the architecture and every gameplay system</li>
+        </ul>
+        <p><a href="https://store.steampowered.com/app/5120820/Grumble_Burger/">View on Steam</a></p>
+      </div>
+    </article>
+
+    <article class="project no-thumb">
+      <div>
+        <h3>CRU</h3>
+        <p class="meta">Collarpill · Unity · Discontinued</p>
+        <p>Story-driven horror and action game. Selected for a booth at DevGAMM Lisbon 2025.</p>
+        <ul>
+          <li>Combat mechanics, enemy AI behaviors and interactive environments</li>
+          <li>Dialogue system, main menu and pause menu</li>
+          <li>Ran live playtests at the booth</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="project no-thumb">
+      <div>
+        <h3>Mind Your Fingers</h3>
+        <p class="meta">Unity · Unfinished</p>
+        <p>Reached 2,000 Steam wishlists before the team dissolved.</p>
+        <ul>
+          <li>Dice game system</li>
+          <li>Vending machines, with buying and selling of items</li>
+          <li>Inventory</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+</main>
+</body>
+</html>
