@@ -36,7 +36,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 v
 main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; display: grid; gap: 48px; }
 h1, h2, h3, p, ul { margin: 0; }
 h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; }
-h2 { font: 500 0.8rem/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; font-size: 1.5rem; font-weight: 600; line-height: 1.25; color: var(--ink); padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+h2 .when { font: 500 0.9rem/1.4 var(--mono); color: var(--accent); }
 h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -49,6 +50,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .intro ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; }
 
 section { display: grid; gap: 28px; }
+section + section { margin-top: 40px; }
 .project { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
 .thumb { aspect-ratio: 460 / 215; border: 1px dashed var(--line); border-radius: 4px; display: grid; place-items: center; padding: 8px; text-align: center; overflow: hidden; }
 .thumb:has(img) { border: 0; padding: 0; }
@@ -74,7 +76,7 @@ section { display: grid; gap: 28px; }
   </header>
 
   <section id="redcatpig">
-    <h2>Redcatpig · Mar 2026 to present</h2>
+    <h2>Redcatpig <span class="when">Mar 2026 to present</span></h2>
 
     <article class="project">
       <div class="thumb"><img src="images/keo.png" alt="KEO key art"></div>
@@ -153,7 +155,7 @@ section { display: grid; gap: 28px; }
   </section>
 
   <section id="own-games">
-    <h2>Collarpill and personal · Feb 2023 to Mar 2026</h2>
+    <h2>Personal projects <span class="when">Feb 2023 to present</span></h2>
 
     <article class="project">
       <div class="thumb"><img src="images/for-sale.png" alt="For Sale key art"></div>
