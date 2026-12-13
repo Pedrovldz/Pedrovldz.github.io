@@ -72,6 +72,7 @@ section + section { margin-top: 40px; }
 .slides:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .slides img { flex: 0 0 100%; scroll-snap-align: start; }
 .slides .logo-slide { object-position: 50% 38%; }
+.slides .poster-slide { object-position: 50% 95%; }
 .carousel button { position: absolute; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.65); color: #fff; font: 600 18px/1 var(--body); cursor: pointer; }
 .carousel button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .carousel .prev { left: 6px; }
@@ -237,7 +238,17 @@ section + section { margin-top: 40px; }
       </div>
     </article>
 
-    <article class="project no-thumb">
+    <article class="project">
+      <div class="thumb carousel">
+        <div class="slides" tabindex="0" aria-label="CRU images">
+          <img class="poster-slide" src="images/cru-poster.jpg" alt="CRU poster">
+          <img src="images/cru-1.jpg" alt="CRU screenshot: a street under a red sky" loading="lazy">
+          <img src="images/cru-2.jpg" alt="CRU screenshot: first-person view holding a pistol" loading="lazy">
+          <img src="images/cru-3.jpg" alt="CRU screenshot: a market square below a citadel" loading="lazy">
+        </div>
+        <button type="button" class="prev" aria-label="Previous image">&#8249;</button>
+        <button type="button" class="next" aria-label="Next image">&#8250;</button>
+      </div>
       <div>
         <h3>CRU</h3>
         <p class="meta">Collarpill · Unity · Discontinued</p>
