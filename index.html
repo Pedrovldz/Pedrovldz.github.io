@@ -96,9 +96,6 @@ h2 { font: 700 clamp(1.9rem, 5vw, 3.2rem)/1 var(--display); text-transform: uppe
 h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; }
 .game h3::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: var(--tint); }
 .pitch { font-weight: 500; }
-.award { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
-.award img { width: 116px; height: 116px; object-fit: contain; }
-.award .pitch { flex: 1; min-width: 180px; }
 .info ul, .classified ul { list-style: none; padding: 0; display: grid; gap: 8px; color: var(--muted); }
 .info li, .classified li { position: relative; padding-left: 18px; }
 .info li::before, .classified li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--tint); }
@@ -328,10 +325,7 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
       <div class="info">
         <p class="tags"><span>Personal project</span><span>Unity 6</span><span>In progress</span></p>
         <h3>Grumble Burger</h3>
-        <div class="award">
-          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5120820/extras/5b64fcb2882050ebe6cb1130c2ad2ec6.avif?t=1795802123" alt="Official Selection, Game Showcase, DevGAMM Lisbon 2026" width="116" height="116">
-          <p class="pitch">Official selection of the DevGAMM Lisbon 2026 Game Showcase.</p>
-        </div>
+        <p class="pitch">Showcased at DevGAMM 2026.</p>
         <ul>
           <li>Programmed the whole game on my own, from the architecture to every gameplay system</li>
           <li>Cooking and burger building systems</li>
