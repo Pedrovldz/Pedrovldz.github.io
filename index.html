@@ -208,7 +208,17 @@ section + section { margin-top: 40px; }
     </article>
 
     <article class="project">
-      <div class="thumb"><img src="images/grumble-burger.png" alt="Grumble Burger key art"></div>
+      <div class="thumb carousel">
+        <div class="slides" tabindex="0" aria-label="Grumble Burger images">
+          <img src="images/grumble-burger.png" alt="Grumble Burger key art">
+          <img src="images/grumble-burger-1.jpg" alt="Grumble Burger screenshot: the food truck kitchen" loading="lazy">
+          <img src="images/grumble-burger-2.jpg" alt="Grumble Burger screenshot: a rainy street at night with a police car" loading="lazy">
+          <img src="images/grumble-burger-3.jpg" alt="Grumble Burger screenshot: a customer complaining about his burger" loading="lazy">
+          <img src="images/grumble-burger-4.jpg" alt="Grumble Burger screenshot: a run-down apartment" loading="lazy">
+        </div>
+        <button type="button" class="prev" aria-label="Previous image">&#8249;</button>
+        <button type="button" class="next" aria-label="Next image">&#8250;</button>
+      </div>
       <div>
         <h3>Grumble Burger</h3>
         <p class="meta">Personal project · Unity 6 · In progress</p>
