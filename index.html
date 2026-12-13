@@ -24,8 +24,8 @@
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .strip { overflow-x: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .cursor { animation: none; }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -173,30 +173,30 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
 
 <div class="strip" aria-label="Screenshots from the games below">
   <div class="track">
-      <a class="tile" href="#keo"><img src="images/keo-3.jpg" alt="KEO screenshot"><span>KEO</span></a>
-      <a class="tile" href="#for-sale"><img src="images/for-sale-2.jpg" alt="For Sale screenshot"><span>For Sale</span></a>
-      <a class="tile" href="#planet-of-lana"><img src="images/planet-of-lana-3.jpg" alt="Planet of Lana screenshot"><span>Planet of Lana</span></a>
-      <a class="tile" href="#grumble-burger"><img src="images/grumble-burger-3.jpg" alt="Grumble Burger screenshot"><span>Grumble Burger</span></a>
-      <a class="tile" href="#cru"><img src="images/cru-2.jpg" alt="CRU screenshot"><span>CRU</span></a>
-      <a class="tile" href="#mind-your-fingers"><img src="images/myf-3.jpg" alt="Mind Your Fingers screenshot"><span>Mind Your Fingers</span></a>
-      <a class="tile" href="#keo"><img src="images/keo-4.jpg" alt="KEO screenshot"><span>KEO</span></a>
-      <a class="tile" href="#for-sale"><img src="images/for-sale-1.jpg" alt="For Sale screenshot"><span>For Sale</span></a>
-      <a class="tile" href="#planet-of-lana"><img src="images/planet-of-lana-1.jpg" alt="Planet of Lana screenshot"><span>Planet of Lana</span></a>
-      <a class="tile" href="#grumble-burger"><img src="images/grumble-burger-2.jpg" alt="Grumble Burger screenshot"><span>Grumble Burger</span></a>
-      <a class="tile" href="#cru"><img src="images/cru-3.jpg" alt="CRU screenshot"><span>CRU</span></a>
-      <a class="tile" href="#mind-your-fingers"><img src="images/myf-1.jpg" alt="Mind Your Fingers screenshot"><span>Mind Your Fingers</span></a>
-      <a class="tile" href="#keo" aria-hidden="true" tabindex="-1"><img src="images/keo-3.jpg" alt=""><span>KEO</span></a>
-      <a class="tile" href="#for-sale" aria-hidden="true" tabindex="-1"><img src="images/for-sale-2.jpg" alt=""><span>For Sale</span></a>
-      <a class="tile" href="#planet-of-lana" aria-hidden="true" tabindex="-1"><img src="images/planet-of-lana-3.jpg" alt=""><span>Planet of Lana</span></a>
-      <a class="tile" href="#grumble-burger" aria-hidden="true" tabindex="-1"><img src="images/grumble-burger-3.jpg" alt=""><span>Grumble Burger</span></a>
-      <a class="tile" href="#cru" aria-hidden="true" tabindex="-1"><img src="images/cru-2.jpg" alt=""><span>CRU</span></a>
-      <a class="tile" href="#mind-your-fingers" aria-hidden="true" tabindex="-1"><img src="images/myf-3.jpg" alt=""><span>Mind Your Fingers</span></a>
-      <a class="tile" href="#keo" aria-hidden="true" tabindex="-1"><img src="images/keo-4.jpg" alt=""><span>KEO</span></a>
-      <a class="tile" href="#for-sale" aria-hidden="true" tabindex="-1"><img src="images/for-sale-1.jpg" alt=""><span>For Sale</span></a>
-      <a class="tile" href="#planet-of-lana" aria-hidden="true" tabindex="-1"><img src="images/planet-of-lana-1.jpg" alt=""><span>Planet of Lana</span></a>
-      <a class="tile" href="#grumble-burger" aria-hidden="true" tabindex="-1"><img src="images/grumble-burger-2.jpg" alt=""><span>Grumble Burger</span></a>
-      <a class="tile" href="#cru" aria-hidden="true" tabindex="-1"><img src="images/cru-3.jpg" alt=""><span>CRU</span></a>
-      <a class="tile" href="#mind-your-fingers" aria-hidden="true" tabindex="-1"><img src="images/myf-1.jpg" alt=""><span>Mind Your Fingers</span></a>
+      <a class="tile" href="#keo"><img src="images/strip/keo-3.jpg" width="288" height="162" alt="KEO screenshot"><span>KEO</span></a>
+      <a class="tile" href="#for-sale"><img src="images/strip/for-sale-2.jpg" width="288" height="162" alt="For Sale screenshot"><span>For Sale</span></a>
+      <a class="tile" href="#planet-of-lana"><img src="images/strip/planet-of-lana-3.jpg" width="288" height="162" alt="Planet of Lana screenshot"><span>Planet of Lana</span></a>
+      <a class="tile" href="#grumble-burger"><img src="images/strip/grumble-burger-3.jpg" width="288" height="162" alt="Grumble Burger screenshot"><span>Grumble Burger</span></a>
+      <a class="tile" href="#cru"><img src="images/strip/cru-2.jpg" width="288" height="162" alt="CRU screenshot"><span>CRU</span></a>
+      <a class="tile" href="#mind-your-fingers"><img src="images/strip/myf-3.jpg" width="288" height="162" alt="Mind Your Fingers screenshot"><span>Mind Your Fingers</span></a>
+      <a class="tile" href="#keo"><img src="images/strip/keo-4.jpg" width="288" height="162" alt="KEO screenshot"><span>KEO</span></a>
+      <a class="tile" href="#for-sale"><img src="images/strip/for-sale-1.jpg" width="288" height="162" alt="For Sale screenshot"><span>For Sale</span></a>
+      <a class="tile" href="#planet-of-lana"><img src="images/strip/planet-of-lana-1.jpg" width="288" height="162" alt="Planet of Lana screenshot"><span>Planet of Lana</span></a>
+      <a class="tile" href="#grumble-burger"><img src="images/strip/grumble-burger-2.jpg" width="288" height="162" alt="Grumble Burger screenshot"><span>Grumble Burger</span></a>
+      <a class="tile" href="#cru"><img src="images/strip/cru-3.jpg" width="288" height="162" alt="CRU screenshot"><span>CRU</span></a>
+      <a class="tile" href="#mind-your-fingers"><img src="images/strip/myf-1.jpg" width="288" height="162" alt="Mind Your Fingers screenshot"><span>Mind Your Fingers</span></a>
+      <a class="tile" href="#keo" aria-hidden="true" tabindex="-1"><img src="images/strip/keo-3.jpg" width="288" height="162" alt=""><span>KEO</span></a>
+      <a class="tile" href="#for-sale" aria-hidden="true" tabindex="-1"><img src="images/strip/for-sale-2.jpg" width="288" height="162" alt=""><span>For Sale</span></a>
+      <a class="tile" href="#planet-of-lana" aria-hidden="true" tabindex="-1"><img src="images/strip/planet-of-lana-3.jpg" width="288" height="162" alt=""><span>Planet of Lana</span></a>
+      <a class="tile" href="#grumble-burger" aria-hidden="true" tabindex="-1"><img src="images/strip/grumble-burger-3.jpg" width="288" height="162" alt=""><span>Grumble Burger</span></a>
+      <a class="tile" href="#cru" aria-hidden="true" tabindex="-1"><img src="images/strip/cru-2.jpg" width="288" height="162" alt=""><span>CRU</span></a>
+      <a class="tile" href="#mind-your-fingers" aria-hidden="true" tabindex="-1"><img src="images/strip/myf-3.jpg" width="288" height="162" alt=""><span>Mind Your Fingers</span></a>
+      <a class="tile" href="#keo" aria-hidden="true" tabindex="-1"><img src="images/strip/keo-4.jpg" width="288" height="162" alt=""><span>KEO</span></a>
+      <a class="tile" href="#for-sale" aria-hidden="true" tabindex="-1"><img src="images/strip/for-sale-1.jpg" width="288" height="162" alt=""><span>For Sale</span></a>
+      <a class="tile" href="#planet-of-lana" aria-hidden="true" tabindex="-1"><img src="images/strip/planet-of-lana-1.jpg" width="288" height="162" alt=""><span>Planet of Lana</span></a>
+      <a class="tile" href="#grumble-burger" aria-hidden="true" tabindex="-1"><img src="images/strip/grumble-burger-2.jpg" width="288" height="162" alt=""><span>Grumble Burger</span></a>
+      <a class="tile" href="#cru" aria-hidden="true" tabindex="-1"><img src="images/strip/cru-3.jpg" width="288" height="162" alt=""><span>CRU</span></a>
+      <a class="tile" href="#mind-your-fingers" aria-hidden="true" tabindex="-1"><img src="images/strip/myf-1.jpg" width="288" height="162" alt=""><span>Mind Your Fingers</span></a>
   </div>
 </div>
 
@@ -436,6 +436,17 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
     if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
     if (event.key === "ArrowRight") { event.preventDefault(); go(1); }
   });
+});
+
+const retryImage = (image) => {
+  if (image.dataset.retried) return;
+  image.dataset.retried = "true";
+  image.src = `${image.getAttribute("src")}?retry=1`;
+};
+document.querySelectorAll("img[src]").forEach((image) => {
+  if (!image.getAttribute("src")) return;
+  if (image.complete && image.naturalWidth === 0) retryImage(image);
+  image.addEventListener("error", () => retryImage(image));
 });
 
 const lightbox = document.querySelector(".lightbox");
