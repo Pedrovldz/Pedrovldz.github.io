@@ -60,6 +60,12 @@ section + section { margin-top: 40px; }
 .project > div:last-child { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .project ul { padding-left: 1.1em; }
 .project.no-thumb > div { grid-column: 2; }
+.thumb img { cursor: zoom-in; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
+.lightbox img { display: block; max-width: 95vw; max-height: 90vh; border-radius: 4px; }
+.lightbox button { position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; font: 400 26px/1 var(--body); cursor: pointer; }
+.lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .carousel { position: relative; }
 .slides { display: flex; width: 100%; height: 100%; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .slides::-webkit-scrollbar { display: none; }
@@ -247,7 +253,24 @@ section + section { margin-top: 40px; }
   </section>
 
 </main>
+<dialog class="lightbox" aria-label="Image viewer">
+  <img src="" alt="">
+  <button type="button" aria-label="Close">&#215;</button>
+</dialog>
 <script>
+const lightbox = document.querySelector(".lightbox");
+const lightboxImage = lightbox.querySelector("img");
+document.querySelectorAll(".thumb img").forEach((image) => {
+  image.addEventListener("click", () => {
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightbox.showModal();
+  });
+});
+lightbox.querySelector("button").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) lightbox.close();
+});
 document.querySelectorAll(".carousel").forEach((carousel) => {
   const slides = carousel.querySelector(".slides");
   const count = slides.children.length;
