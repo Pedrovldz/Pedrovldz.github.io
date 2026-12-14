@@ -176,7 +176,7 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
 <div class="wrap">
   <dl class="skills" aria-label="Skills and tech">
     <div><dt>Engine and language</dt><dd><span>Unity</span><span>C#</span><span>Photon Quantum</span></dd></div>
-    <div><dt>Systems</dt><dd><span>Gameplay systems</span><span>Input and gamepad UI</span><span>Tutorial flows</span><span>Multiplayer</span><span>Editor tooling</span><span>Optimization</span></dd></div>
+    <div><dt>Systems</dt><dd><span>Gameplay systems</span><span>Refactoring</span><span>State machines</span><span>Optimization</span><span>Input and gamepad UI</span><span>Tutorial flows</span></dd></div>
     <div><dt>Platforms and tools</dt><dd><span>PC</span><span>Console</span><span>Mobile</span><span>VR</span><span>FMOD</span><span>PlayFab</span><span>Git</span><span>Perforce</span></dd></div>
   </dl>
 </div>
@@ -387,11 +387,12 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
         <h3>Mind Your Fingers</h3>
         <p class="pitch">Reached 2,000 Steam wishlists before the team dissolved.</p>
         <ul>
+          <li>Built the dice game: the highest roll wins, but the dice differ. Some shift the odds of each face, others carry special numbers, such as a die with a 6 on every side</li>
           <li>Built the roguelike item system: items stack stat bonuses on the player and add unique effects to the run</li>
+          <li>Items fire before or after each roll, in an execution order defined on the item itself</li>
           <li>Built the Bathtub, the vending machine that sells special fingers with their own effects, as a state machine: restocking, selling and so on</li>
           <li>Built the claw machine, the vending machine that draws a random item for the player, as a state machine: going for the item, unboxing it, waiting for the player to pay</li>
-          <li>Dice game system</li>
-          <li>Inventory system</li>
+          <li>Inventory that holds the items the player wins from the claw machine</li>
           <li>Mentored other team members</li>
         </ul>
         
