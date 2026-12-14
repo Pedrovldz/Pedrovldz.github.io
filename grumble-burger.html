@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grumble Burger naming system | Pedro Valdez</title>
+<meta name="description" content="How Grumble Burger names any burger the player builds, from the tags of its ingredients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e13;
+  --panel: #17161d;
+  --line: #2d2b38;
+  --ink: #efece4;
+  --muted: #a5a2b0;
+  --accent: #ffb224;
+  --tint: #ff5a4d;
+  --display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --pixel: "Silkscreen", "Courier New", monospace;
+  --code: "JetBrains Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font: 400 1.02rem/1.6 var(--body);
+}
+h1, h2, p, ol, pre { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding: 12px 24px; background: rgba(15, 14, 19, 0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font: 400 0.72rem/1.4 var(--pixel); text-transform: uppercase; letter-spacing: 0.04em; }
+.bar a { text-decoration: none; color: var(--muted); }
+.bar a:hover { color: var(--accent); }
+.bar .brand { color: var(--ink); }
+
+.intro { padding-top: 56px; padding-bottom: 8px; }
+.role { font: 400 0.74rem/1.6 var(--pixel); text-transform: uppercase; letter-spacing: 0.05em; color: var(--tint); }
+h1 { font: 700 clamp(2.2rem, 7vw, 4.2rem)/0.96 var(--display); text-transform: uppercase; letter-spacing: -0.01em; margin: 10px 0 18px; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 1.1rem; }
+.shot { display: block; width: 100%; margin-top: 32px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+
+.flow { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+.flow li { counter-increment: step; position: relative; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--tint); border-radius: 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.flow li::before { content: "0" counter(step); display: block; font: 400 0.66rem/1 var(--pixel); color: var(--tint); margin-bottom: 10px; }
+.flow b { display: block; font: 700 1.05rem/1.2 var(--display); text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+.flow li:last-child { border-color: var(--accent); border-top-color: var(--accent); }
+.flow li:last-child::before { color: var(--accent); }
+
+section { padding-top: 64px; }
+h2 { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: var(--tint); }
+section p { max-width: 68ch; margin-top: 18px; color: var(--muted); }
+section p code { font: 0.9em var(--code); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+pre { margin-top: 22px; padding: 18px 20px; overflow-x: auto; background: #0a090d; border: 1px solid var(--line); border-left: 3px solid var(--tint); border-radius: 8px; font: 0.84rem/1.6 var(--code); color: var(--ink); tab-size: 4; }
+
+.outro { padding-top: 64px; padding-bottom: 96px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 7px 14px; border: 1px solid var(--tint); border-radius: 6px; text-decoration: none; font: 600 0.92rem/1.3 var(--display); color: var(--ink); transition: background 0.15s, color 0.15s; }
+.btn:hover { background: var(--tint); color: #14121a; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 760px) {
+  .flow { grid-template-columns: 1fr 1fr; }
+  .intro { padding-top: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Site">
+  <a class="brand" href="index.html">Pedro Valdez</a>
+  <a href="index.html#blog">&#8249; Back to portfolio</a>
+</nav>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="role">Grumble Burger / System breakdown</p>
+    <h1>Naming a burger nobody planned</h1>
+    <p class="lede">In Grumble Burger the player can stack any ingredient in any order, batteries and cogs included. Every burger still comes out with its own name. There is no list of recipes anywhere in the project. This page shows how the name gets made.</p>
+    <img class="shot" src="images/grumble-burger-3.jpg" alt="Grumble Burger screenshot: a customer complaining about his burger">
+
+    <ol class="flow">
+      <li><b>Ingredient</b>Each ingredient prefab carries its own tags: flavors, categories and themes.</li>
+      <li><b>Burger</b>When the top bun lands, the burger collects the tags of every layer and works out what dominates.</li>
+      <li><b>Naming table</b>A ScriptableObject with templates and word pools. Editing names needs no code.</li>
+      <li><b>Name</b>"The Cheesy Monument"</li>
+    </ol>
+  </header>
+
+  <section>
+    <h2>Finding what the burger is about</h2>
+    <p>A burger with five slices of cheese and one jalape&ntilde;o should read as cheesy, not spicy. The burger counts every tag from every layer and keeps the most common one.</p>
+    <p>Flavors and themes are separate enums, so the method is generic and works for both. Ties go to the lower enum value, which means the same burger always gets the same answer.</p>
+<pre><code>private static bool TryDominant&lt;T&gt;(List&lt;T&gt; tags, out T dominant)
+{
+    dominant = default;
+
+    if (tags.Count == 0)
+        return false;
+
+    Dictionary&lt;T, int&gt; counts = new Dictionary&lt;T, int&gt;();
+    int best = 0;
+
+    foreach (T tag in tags)
+    {
+        counts.TryGetValue(tag, out int n);
+        n++;
+        counts[tag] = n;
+
+        if (n &gt; best || (n == best &amp;&amp; Comparer&lt;T&gt;.Default.Compare(tag, dominant) &lt; 0))
+        {
+            best = n;
+            dominant = tag;
+        }
+    }
+
+    return true;
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Only templates that can be filled</h2>
+    <p>A name starts from a template such as <code>The {Ingredient}</code> or <code>{Size} {Noun}</code>. Each slot draws from a pool of words picked by the burger: its size, its dominant flavor, its theme, the ingredient it has the most of.</p>
+    <p>Not every burger has a value for every slot. One made only of vegetables has no theme. So a template is a candidate only when every slot it uses has words for this burger. New templates go into the asset and the rule takes care of the rest.</p>
+<pre><code>private static bool Fits(string template, List&lt;KeyValuePair&lt;string, string[]&gt;&gt; pools)
+{
+    foreach (KeyValuePair&lt;string, string[]&gt; pool in pools)
+    {
+        if (template.Contains(pool.Key) &amp;&amp; (pool.Value == null || pool.Value.Length == 0))
+            return false;
+    }
+
+    return true;
+}</code></pre>
+<pre><code>int index = _templateDeck.Draw(_templates.Length, i =&gt; Fits(_templates[i], pools));
+string pattern = index &gt;= 0 ? _templates[index] : _fallback;</code></pre>
+  </section>
+
+  <section>
+    <h2>No name twice in a row</h2>
+    <p>Plain random picks repeat, and two burgers in a row with the same name read as a bug. Words and templates are dealt like a shuffled deck instead: every entry comes up once before any of them repeats.</p>
+    <p>The one case left is the seam between two rounds, where the last word of one shuffle could open the next. The refill checks for that and swaps it away.</p>
+<pre><code>private void Refill(int size, bool force)
+{
+    if (!force &amp;&amp; _remaining.Count &gt; 0 &amp;&amp; size == _size)
+        return;
+
+    _size = size;
+    _remaining.Clear();
+
+    for (int i = 0; i &lt; size; i++)
+        _remaining.Add(i);
+
+    for (int i = size - 1; i &gt; 0; i--)
+    {
+        int j = Random.Range(0, i + 1);
+        (_remaining[i], _remaining[j]) = (_remaining[j], _remaining[i]);
+    }
+
+    if (size &gt; 1 &amp;&amp; _remaining[size - 1] == _last)
+        (_remaining[size - 1], _remaining[0]) = (_remaining[0], _remaining[size - 1]);
+}</code></pre>
+  </section>
+
+  <section class="outro">
+    <h2>One set of tags, three jobs</h2>
+    <p>The tags that name the burger are the same ones the customer's order is checked against, and the same ones that stay hidden as ??? until the player has used the ingredient. Adding an ingredient means tagging one prefab. Naming, scoring and discovery pick it up from there.</p>
+    <a class="btn" href="index.html#blog">&#8249; Back to portfolio</a>
+  </section>
+</main>
+
+</body>
+</html>
