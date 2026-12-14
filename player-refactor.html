@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refactoring a legacy player class | Pedro Valdez</title>
+<meta name="description" content="How I refactored an inherited 1,452-line player class in four pull requests, without changing how the game plays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e13;
+  --panel: #17161d;
+  --line: #2d2b38;
+  --ink: #efece4;
+  --muted: #a5a2b0;
+  --accent: #ffb224;
+  --tint: #ffb224;
+  --display: "Chakra Petch", "Arial Narrow", Arial, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --pixel: "Silkscreen", "Courier New", monospace;
+  --code: "JetBrains Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font: 400 1.02rem/1.6 var(--body);
+}
+h1, h2, p, ol, pre { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding: 12px 24px; background: rgba(15, 14, 19, 0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font: 400 0.72rem/1.4 var(--pixel); text-transform: uppercase; letter-spacing: 0.04em; }
+.bar a { text-decoration: none; color: var(--muted); }
+.bar a:hover { color: var(--accent); }
+.bar .brand { color: var(--ink); }
+
+.intro { padding-top: 56px; padding-bottom: 8px; }
+.role { font: 400 0.74rem/1.6 var(--pixel); text-transform: uppercase; letter-spacing: 0.05em; color: var(--tint); }
+h1 { font: 700 clamp(2.2rem, 7vw, 4.2rem)/0.96 var(--display); text-transform: uppercase; letter-spacing: -0.01em; margin: 10px 0 18px; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); font-size: 1.1rem; }
+.shot { display: block; width: 100%; margin-top: 32px; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+
+.flow { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+.flow li { counter-increment: step; position: relative; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--tint); border-radius: 10px; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.flow li::before { content: "0" counter(step); display: block; font: 400 0.66rem/1 var(--pixel); color: var(--tint); margin-bottom: 10px; }
+.flow b { display: block; font: 700 1.05rem/1.2 var(--display); text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+
+section { padding-top: 64px; }
+h2 { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.05 var(--display); text-transform: uppercase; text-wrap: balance; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: var(--tint); }
+section p { max-width: 68ch; margin-top: 18px; color: var(--muted); }
+section p code { font: 0.9em var(--code); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+.stats { list-style: none; padding: 0; margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stats li { padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.stats span { display: block; font: 400 0.66rem/1.4 var(--pixel); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px; }
+.stats b { font: 700 1.5rem/1.1 var(--display); color: var(--ink); }
+.stats b i { font-style: normal; color: var(--muted); font-weight: 500; }
+.stats b em { font-style: normal; color: var(--accent); }
+.points { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 10px; color: var(--muted); max-width: 68ch; }
+.points li { position: relative; padding-left: 18px; }
+.points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--tint); }
+pre { margin-top: 22px; padding: 18px 20px; overflow-x: auto; background: #0a090d; border: 1px solid var(--line); border-left: 3px solid var(--tint); border-radius: 8px; font: 0.84rem/1.6 var(--code); color: var(--ink); tab-size: 4; }
+
+.outro { padding-top: 64px; padding-bottom: 96px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 7px 14px; border: 1px solid var(--tint); border-radius: 6px; text-decoration: none; font: 600 0.92rem/1.3 var(--display); color: var(--ink); transition: background 0.15s, color 0.15s; }
+.btn:hover { background: var(--tint); color: #14121a; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 760px) {
+  .flow { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .intro { padding-top: 36px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="bar" aria-label="Site">
+  <a class="brand" href="index.html">Pedro Valdez</a>
+  <a href="index.html#blog">&#8249; Back to portfolio</a>
+</nav>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="role">Undisclosed VR project / Refactor breakdown</p>
+    <h1>Splitting an 811-line Update</h1>
+    <p class="lede">I inherited the player script of a VR game: one class of 1,452 lines, with a single Update method of 811. It read the input, ran the gameplay, drove the menu, decided win and loss, kept the level timer and wrote the debug text. The ticket was to make it handle the player and nothing else, without changing how the game plays.</p>
+
+    <ul class="stats">
+      <li><span>Player class</span><b>1,452 <i>&rarr;</i> <em>831</em> lines</b></li>
+      <li><span>Largest method</span><b>811 <i>&rarr;</i> <em>48</em> lines</b></li>
+      <li><span>Public fields</span><b>100+ <i>&rarr;</i> <em>0</em></b></li>
+      <li><span>Direct input reads in the player</span><b>30+ <i>&rarr;</i> <em>0</em></b></li>
+      <li><span>Inspector tooltips</span><b>0 <i>&rarr;</i> <em>19</em></b></li>
+      <li><span>Methods</span><b>14 <i>&rarr;</i> <em>35</em></b></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>What was wrong</h2>
+    <ul class="points">
+      <li>More than 100 public fields, with no tooltips and no grouping in the inspector.</li>
+      <li>Around 200 loose numbers in the code. Designers could not tune anything without a programmer.</li>
+      <li>More than 30 direct reads of input devices, spread through the gameplay logic.</li>
+      <li>Other scripts found the player with GameObject.Find.</li>
+      <li>Several developers worked in the same file, so every change meant merge conflicts and a risk of regression.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Four pull requests, lowest risk first</h2>
+    <p>Rewriting the class in one go would have been impossible to review and easy to break. I split the work into four pull requests, ordered from the safest change to the riskiest. Each one compiled, was tested and passed code review before the next one started.</p>
+    <ol class="flow">
+      <li><b>Cleanup</b>Removed commented-out code, debug draws and unused fields. Grouped the inspector and renamed fields to the studio standard.</li>
+      <li><b>Data</b>Loose numbers became named constants. 28 tuning values moved to a ScriptableObject, with tooltips and range validation.</li>
+      <li><b>Input</b>One class now reads controllers, mouse and keyboard once per frame. The Input System's generated C# class replaced 18 action references dragged in the inspector.</li>
+      <li><b>Split</b>Level flow, the timer and the debug HUD got their own classes. Then the 811-line Update was cut into small methods with clear names.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What kept it safe</h2>
+    <ul class="points">
+      <li>Every renamed field got FormerlySerializedAs, so no scene or prefab lost its inspector values.</li>
+      <li>Execution order is explicit: input first, then level flow, then the player.</li>
+      <li>The new classes talk through events, such as level started or active hand changed, instead of holding references to each other.</li>
+      <li>GameObject.Find gave way to a static accessor for the player.</li>
+      <li>References are validated in Awake, with a clear error message for whoever sets up the scene.</li>
+      <li>One regression, a line-of-sight check, showed up in testing. It was fixed inside the same ticket, in a commit of its own.</li>
+    </ul>
+  </section>
+
+  <section class="outro">
+    <h2>What came out of it</h2>
+    <p>8 new classes and 2 ScriptableObjects, in 14 commits and 4 pull requests.</p>
+    <p>The next two gameplay rule changes were about 30 lines each, with the new option exposed in the ScriptableObject for designers. Other developers started adding features to the player without conflicting with the rest of the file.</p>
+    <a class="btn" href="index.html#blog">&#8249; Back to portfolio</a>
+  </section>
+</main>
+
+</body>
+</html>

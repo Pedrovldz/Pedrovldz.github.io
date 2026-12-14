@@ -286,8 +286,11 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
         <h3><span class="redacted" aria-hidden="true"><i></i><i></i><i></i></span>Undisclosed project</h3>
         <p class="tags"><span>VR</span><span>Unity</span><span>Nov 2026 to present</span></p>
         <ul>
-          <li>Rebuilt a legacy system from scratch, on my own: a single system that used to run the entire game by itself</li>
-          <li>Worked out what the old code was meant to do, then split it into parts with separate responsibilities that are easier to maintain and extend</li>
+          <li>Refactored the inherited player class on my own: 1,452 lines, with one Update method of 811 that ran input, gameplay, menu, win and loss, timer and debug</li>
+          <li>Did it in 4 pull requests, lowest risk first, without changing how the game plays</li>
+          <li>The largest method went from 811 lines to 48, and 8 new classes took over input, level flow, the timer and the debug HUD</li>
+          <li>Moved 28 tuning values into a ScriptableObject, so designers adjust them without touching code</li>
+          <li>The next two gameplay rule changes took about 30 lines each</li>
         </ul>
       </article>
       <article class="classified">
@@ -427,6 +430,14 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
   <section id="blog">
     <div class="section-head"><h2>Blog</h2><span class="when">How things were built</span></div>
     <ul class="posts">
+      <li>
+        <a class="post" href="player-refactor.html" style="--tint: #ffb224">
+          <span class="tags"><span>Refactor</span><span>Dec 2026</span></span>
+          <b>Splitting an 811-line Update</b>
+          <p>How I refactored an inherited 1,452-line player class in four pull requests, without changing how the game plays.</p>
+          <i aria-hidden="true">&#8250;</i>
+        </a>
+      </li>
       <li>
         <a class="post" href="grumble-burger-stacking.html">
           <span class="tags"><span>Grumble Burger</span><span>Dec 2026</span></span>
