@@ -106,6 +106,7 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
 .info ul, .classified ul { list-style: none; padding: 0; display: grid; gap: 8px; color: var(--muted); }
 .info li, .classified li { position: relative; padding-left: 18px; }
 .info li::before, .classified li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--tint); }
+.num { color: var(--accent); font: 700 1.15em/1 var(--display); }
 .info .actions { margin-top: 6px; }
 
 .vault { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; margin-top: 12px; }
@@ -273,6 +274,17 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
       <article class="classified">
         <p class="stamp">NDA</p>
         <h3><span class="redacted" aria-hidden="true"><i></i><i></i><i></i></span>Undisclosed project</h3>
+        <p class="tags"><span>Unity</span><span>Performance</span></p>
+        <ul>
+          <li>Cut shader memory usage by <strong class="num">70%</strong>, after tracing the problem to the asset bundle setup</li>
+          <li>Optimized textures to reduce the game's memory and storage footprint</li>
+          <li>Set up occlusion culling</li>
+          <li>General performance work across the game</li>
+        </ul>
+      </article>
+      <article class="classified">
+        <p class="stamp">NDA</p>
+        <h3><span class="redacted" aria-hidden="true"><i></i><i></i><i></i></span>Undisclosed project</h3>
         <p class="tags"><span>VR</span><span>Unity</span><span>Nov 2026 to present</span></p>
         <ul>
           <li>Rebuilt a legacy system from scratch, on my own: a single system that used to run the entire game by itself</li>
@@ -290,17 +302,6 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
           <li>Fixed DualSense haptics on PC builds, and extended gamepad family detection so button glyphs match the connected controller</li>
           <li>Cleaned up the tutorial and UI framework inherited from mobile: a highlight mask that now follows its target every frame, crashes on panel teardown, a timing race on auto-selection and leaked static event subscriptions</li>
           <li>Fixed a progression bug that displayed negative XP: ported the fix across branches by hand and retuned the onboarding XP targets to the level curve</li>
-        </ul>
-      </article>
-      <article class="classified">
-        <p class="stamp">NDA</p>
-        <h3><span class="redacted" aria-hidden="true"><i></i><i></i><i></i></span>Undisclosed project</h3>
-        <p class="tags"><span>Unity</span><span>Performance</span></p>
-        <ul>
-          <li>Cut shader memory usage by 70%, after tracing the problem to the asset bundle setup</li>
-          <li>Optimized textures to reduce the game's memory and storage footprint</li>
-          <li>Set up occlusion culling</li>
-          <li>General performance work across the game</li>
         </ul>
       </article>
     </div>
