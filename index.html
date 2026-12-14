@@ -357,11 +357,13 @@ h3 { font: 700 clamp(1.7rem, 3.4vw, 2.5rem)/1.05 var(--display); text-transform:
         <p class="pitch">Showcased at DevGAMM 2026.</p>
         <ul>
           <li>Programmed the whole game on my own, from the architecture to every gameplay system</li>
-          <li>Cooking and burger building systems</li>
-          <li>Built the tag system the game is scored on: every ingredient carries tags such as fresh or spicy, the burger inherits the tags of whatever goes into it, and the result is checked against what the customer ordered</li>
-          <li>Tags start locked and unlock as the player uses them</li>
-          <li>Burger names are generated from the tags of their ingredients: one stacked with cheese came out as "The Cheesy Monument"</li>
-          <li>Customer system</li>
+          <li>Built the burger assembly with no physics simulation: the player places each ingredient freely with a ghost preview, and layers settle and lean on the real shape of what is under them</li>
+          <li>Any layer can be taken back off, as long as nothing rests on it: each layer records what it was placed on</li>
+          <li>Built the cooking: pieces cook over time, some need flipping halfway, and a cooked piece changes its name, its look and its tags</li>
+          <li>Built the customers: they walk in, say their order as a dialogue, refuse a wrong burger while attempts remain, then pay and leave</li>
+          <li>Built the order scoring on ingredient tags: each order has required, optional and forbidden requirements, checked against the tags the burger inherits from its ingredients</li>
+          <li>96 ingredients and 52 flavor tags, from lettuce to batteries and cogs</li>
+          <li>Burger names are generated from those same tags: a small stack of cheese came out as "The Itsy Bitsy Cheesy Beast"</li>
         </ul>
         <p class="actions"><a class="btn" href="https://store.steampowered.com/app/5120820/Grumble_Burger/">Steam <span aria-hidden="true">&#8599;</span></a></p>
       </div>
